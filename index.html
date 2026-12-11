@@ -1110,6 +1110,7 @@ $('#year').oninput = e => {
   draw(); };
 $('#q').oninput = e => { state.q = e.target.value; draw(); };
 
+if (location.hash === '#houses') { state.view = 'houses'; [...$('#viewseg').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.v==='houses')); }
 draw();
 </script>
 <script>
