@@ -54,15 +54,15 @@ window.SE.houses = [
   learn:"Some atoms break apart, and the energy inside an atom is enormous."}
 ];
 window.SE.teams = [
- {name:"Water", formula:"H₂O", members:["O","H","H"], where:"ACS Middle School Chemistry 5.1; Gray, Molecules, “Oil and water”", hook:"The bronze angel on the spire over the Métiers place."},
- {name:"Salt", formula:"NaCl", members:["Na","Cl"], where:"ACS 5.3, why water dissolves salt", hook:"The halogens are the salt-makers."},
- {name:"Javel water (bleach)", formula:"NaOCl", members:["Na","O","Cl"], where:"Gray, Molecules, soaps and solvents", hook:"Berthollet's bleach at the Javel quay, 1789; Labarraque's solution, about 1820."},
- {name:"Carbon dioxide", formula:"CO₂", members:["C","O","O"], where:"ACS 5.8 (club soda) and 6.10 (acidic water)", hook:"Breath, and the fizz in a bottle."},
- {name:"Sugar", formula:"C₆H₁₂O₆", members:["C","H","O"], where:"ACS 5.4; Gray, “Sweet and double sweet”", hook:"The biggest team made of the fewest Houses."},
- {name:"Chalk", formula:"CaCO₃", members:["Ca","C","O"], where:"ACS 6.3; Gray, “Rock and ore”", hook:"Cliffs, cathedrals and classroom chalk."},
- {name:"Sand and quartz", formula:"SiO₂", members:["Si","O","O"], where:"Gray, “Rock and ore”", hook:"Beaches, glass, and the filter beds that clean water."},
- {name:"Rust and hematite", formula:"Fe₂O₃", members:["Fe","Fe","O","O","O"], where:"Gray, “Rock and ore”", hook:"Iron's ore and iron's enemy are the same team."},
- {name:"Epsom salt", formula:"MgSO₄", members:["Mg","S","O"], where:"ACS 5.5", hook:"The bitter spring at Epsom."},
+ {name:"Water", formula:"H₂O", members:["O","H","H"], where:"Middle school chemistry: water is a polar molecule; oil and water", hook:"The bronze angel on the spire over the Métiers place."},
+ {name:"Salt", formula:"NaCl", members:["Na","Cl"], where:"Middle school chemistry: why water dissolves salt", hook:"The halogens are the salt-makers."},
+ {name:"Javel water (bleach)", formula:"NaOCl", members:["Na","O","Cl"], where:"Chemistry of soaps, solvents and disinfectants", hook:"Berthollet's bleach at the Javel quay, 1789; Labarraque's solution, about 1820."},
+ {name:"Carbon dioxide", formula:"CO₂", members:["C","O","O"], where:"Middle school chemistry: gas in club soda; carbon dioxide makes water acidic", hook:"Breath, and the fizz in a bottle."},
+ {name:"Sugar", formula:"C₆H₁₂O₆", members:["C","H","O"], where:"Middle school chemistry: why water dissolves sugar; sugars and sweeteners", hook:"The biggest team made of the fewest Houses."},
+ {name:"Chalk", formula:"CaCO₃", members:["Ca","C","O"], where:"Middle school chemistry: a reaction that makes chalk; rocks and minerals", hook:"Cliffs, cathedrals and classroom chalk."},
+ {name:"Sand and quartz", formula:"SiO₂", members:["Si","O","O"], where:"Rocks, minerals and ores", hook:"Beaches, glass, and the filter beds that clean water."},
+ {name:"Rust and hematite", formula:"Fe₂O₃", members:["Fe","Fe","O","O","O"], where:"Rocks, minerals and ores", hook:"Iron's ore and iron's enemy are the same team."},
+ {name:"Epsom salt", formula:"MgSO₄", members:["Mg","S","O"], where:"Middle school chemistry: comparing how solids dissolve", hook:"The bitter spring at Epsom."},
  {name:"Ammonia", formula:"NH₃", members:["N","H","H","H"], where:"High-school chemistry, equilibrium", hook:"Bread for the world and explosives, made from the same air."},
  {name:"Titanium white", formula:"TiO₂", members:["Ti","O","O"], where:"Paints and pigments", hook:"White paint from black sand."},
  {name:"Vermilion", formula:"HgS", members:["Hg","S"], where:"Ores and pigments", hook:"The red ore that holds a liquid metal."}
