@@ -221,6 +221,22 @@ dd{margin:0;font-variant-numeric:tabular-nums}
 
 /* ---------- character canon view ---------- */
 #canonwrap{padding:18px 22px 40px;max-width:980px}
+#houseswrap{padding:18px 22px 40px;max-width:1100px}
+#houseswrap .lead{color:var(--paper-dim);max-width:760px;font-size:14.5px;line-height:1.5}
+.houses{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin:16px 0 30px}
+.house{border:1px solid var(--ink-3);border-top:8px solid var(--hc);border-radius:3px;padding:12px 14px}
+.house h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:0 0 2px}
+.house .kind{color:var(--paper-faint);font-size:12px;margin:0 0 8px}
+.house p{font-size:13px;line-height:1.45;margin:6px 0}
+.house p b{color:var(--paper);font-weight:600}
+.mem{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.mem button{border:1px solid rgba(255,255,255,.18);border-radius:2px;color:#fff;cursor:pointer;font-family:var(--serif);
+  font-size:13px;padding:3px 6px;min-width:30px}
+.mem button.masked{font-weight:700;font-style:italic}
+.mem button.lead{outline:2px solid var(--brass);outline-offset:1px}
+table.teams{border-collapse:collapse;width:100%;font-size:13px}
+table.teams th,table.teams td{border-bottom:1px solid var(--ink-3);padding:7px 8px;text-align:left;vertical-align:top}
+table.teams th{color:var(--paper-faint);font-weight:500}
 .cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
 .cbar select{min-width:min(100%,340px)}
 .cbar button{background:var(--ink-2);border:1px solid var(--line);color:var(--paper);padding:6px 12px;
@@ -249,7 +265,7 @@ dd{margin:0;font-variant-numeric:tabular-nums}
 .file .lines{margin-top:12px;line-height:1.9}
 @media (max-width:700px){.sheet{grid-template-columns:1fr}}
 @media print{
-  header,.bar,.count,.legend,.panel,.cbar,main>#stage,#listwrap{display:none!important}
+  header,.bar,.count,.legend,.panel,.cbar,main>#stage,#listwrap,#houseswrap{display:none!important}
   body{background:#fff;color:#000} #canonwrap{padding:0;max-width:none}
   .sheet p,.sheet .canonlist dd,.sheet h2,.sheet h3{color:#000}
   .sheet .say,.sheet p.dim,.canonlist dt{color:#444}
@@ -322,6 +338,7 @@ dd{margin:0;font-variant-numeric:tabular-nums}
       <button data-v="fold">Folded</button>
       <button data-v="list">List</button>
       <button data-v="canon">Character canon</button>
+      <button data-v="houses">Houses &amp; teams</button>
     </div>
   </div>
   <div class="ctl"><span>Colour by</span>
@@ -367,6 +384,7 @@ dd{margin:0;font-variant-numeric:tabular-nums}
   <div class="stage" id="stage"><div class="grid" id="grid"></div></div>
   <div id="listwrap" hidden></div>
   <div id="canonwrap" hidden></div>
+  <div id="houseswrap" hidden></div>
 </main>
 
 <div class="count" id="count"></div>
@@ -610,6 +628,15 @@ function open(sym){
       </div>
     </div>
   </div>
+
+  ${HOUSE[e.coat] ? `<div class="sect">
+    <h3>Her House: House ${HOUSE[e.coat].word}</h3>
+    <p class="note" style="color:var(--paper)">${HOUSE[e.coat].rule}</p>
+    <p class="note">${HOUSE[e.coat].kind} · Lewis dots: ${HOUSE[e.coat].dots}</p>
+    <p class="note"><b>Her House's time.</b> ${HOUSE[e.coat].era||''}</p>
+    ${teamsOf(e.symbol).length ? `<p class="note"><b>Her teams:</b> ${teamsOf(e.symbol).map(t => `${t.name} (${t.formula})`).join(' · ')}</p>` : ''}
+    <button class="canonlink" onclick="showHouses()">See all ten Houses and the teams</button>
+  </div>` : ''}
 
   <div class="sect">
     <h3>How she is dressed</h3>
@@ -988,6 +1015,52 @@ function renderCanon(){
   $('#count').textContent = `Character canon · ${e.character || e.name}, ${idx+1} of 118`;
   history.replaceState(null,'','#canon-'+sym);
 }
+/* ---------- Houses & teams (ruled 2026-12-10) ---------- */
+const HOUSE = {}; (SE.houses||[]).forEach(h => HOUSE[h.coat] = h);
+const coatHex = c => { const h = (EL.find(e => e.coat === c)||{}).coat_hex || '#444'; return h === '#1A1A1A' ? '#4a4a4a' : h; };
+function chip(sym, lead){
+  const e = BY[sym]; if (!e) return sym;
+  return `<button class="${MASKED.has(sym)?'masked ':''}${lead?'lead':''}" style="background:${e.coat_hex}"
+    title="${e.character ? e.character+' · ' : ''}${e.name}" onclick="openEl('${sym}')">${sym}</button>`;
+}
+function openEl(sym){ open(sym); }
+function showHouses(){ state.view='houses'; [...$('#viewseg').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.v==='houses')); close(); }
+function teamsOf(sym){ return (SE.teams||[]).filter(t => t.members.includes(sym)); }
+function renderHouses(){
+  const W = $('#houseswrap');
+  const cards = (SE.houses||[]).slice().sort((a,b)=>a.priority-b.priority).map(h => {
+    const mem = EL.filter(e => e.coat === h.coat);
+    const leads = h.leads.map(s => BY[s] && BY[s].character).filter(Boolean);
+    return `<div class="house" style="--hc:${coatHex(h.coat)}">
+      <h3>House ${h.word} <span class="dim" style="font-size:14px">· ${h.coat}</span></h3>
+      <p class="kind">${h.kind} · Lewis dots: ${h.dots} · ${mem.length} sisters</p>
+      <p><b>House rule.</b> ${h.rule}</p>
+      <div class="mem">${mem.map(e => chip(e.symbol, h.leads.includes(e.symbol))).join('')}</div>
+      ${leads.length ? `<p><b>Leading.</b> ${leads.join(', ')}</p>` : ''}
+      <p><b>Her time.</b> ${h.era||''}</p>
+      <p><b>History.</b> ${h.history}</p>
+      <p><b>The House story.</b> ${h.arc}</p>
+      <p><b>What you learn by playing her.</b> ${h.learn}</p>
+    </div>`; }).join('');
+  const rows = (SE.teams||[]).map(t => {
+    const houses = [...new Set(t.members.map(s => BY[s].coat))].map(c => HOUSE[c] ? HOUSE[c].word : c).join(' + ');
+    const uniq = [...new Set(t.members)];
+    return `<tr><td><b>${t.name}</b><br><span class="dim">${t.formula}</span></td>
+      <td><div class="mem" style="margin:0">${t.members.map(s => chip(s)).join('')}</div>
+        <span class="dim">${uniq.map(s => BY[s].character||BY[s].name).join(', ')}</span></td>
+      <td>${houses}</td><td>${t.hook}</td><td class="dim">${t.where}</td></tr>`; }).join('');
+  W.innerHTML = `<h2 style="font-family:var(--serif);font-weight:500;margin:0 0 6px">The ten Houses</h2>
+    <p class="lead">Super Elements is ten Houses, not 118 strangers. Every House has one rule that holds for
+    every sister in it, a coat color, and a number of Lewis dots, so you can read any girl at a glance.
+    Four Houses are true families, one column of the table each. Every House lives in its own stretch of
+    history, when its science was still being worked out, and dresses for it. Click any sister to open her.</p>
+    <div class="houses">${cards}</div>
+    <h2 style="font-family:var(--serif);font-weight:500;margin:0 0 6px">Teams are molecules</h2>
+    <p class="lead">When the girls need to work together, they lay down their cards and build a molecule.
+    Most teams join Green with one other House. These are the first twelve.</p>
+    <table class="teams"><thead><tr><th>Team</th><th>Who</th><th>Houses</th><th>The story</th><th>Where children meet it</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
 function showCanon(sym){
   state.view = 'canon'; state.canonSym = sym; state.sel = null;
   [...$('#viewseg').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.v==='canon'));
@@ -996,9 +1069,11 @@ function showCanon(sym){
 
 /* ---------- draw ---------- */
 function draw(){
-  const list = state.view === 'list', canonV = state.view === 'canon';
-  $('#listwrap').hidden = !list; $('#canonwrap').hidden = !canonV; stage.hidden = list || canonV;
+  const list = state.view === 'list', canonV = state.view === 'canon', housesV = state.view === 'houses';
+  $('#listwrap').hidden = !list; $('#canonwrap').hidden = !canonV; $('#houseswrap').hidden = !housesV;
+  stage.hidden = list || canonV || housesV;
   if (canonV){ renderCanon(); $('#legend').innerHTML=''; return; }
+  if (housesV){ renderHouses(); $('#legend').innerHTML=''; return; }
   if (location.hash.startsWith('#canon')) history.replaceState(null,'',location.pathname);
   if (list) renderList(); else renderGrid();
   renderLegend();
