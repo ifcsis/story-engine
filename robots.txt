@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://table.superelements.com/sitemap.xml
