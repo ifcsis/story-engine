@@ -630,7 +630,7 @@ function open(sym){
   </div>
 
   ${HOUSE[e.coat] ? `<div class="sect">
-    <h3>Her House: ${HOUSE[e.coat].name || ('House ' + HOUSE[e.coat].word)}</h3>
+    <h3>Her House: ${HOUSE[e.coat].name || HOUSE[e.coat].coat} <span class="dim" style="font-size:14px">· ${HOUSE[e.coat].word}</span></h3>
     <p class="note" style="color:var(--paper)">${HOUSE[e.coat].rule}</p>
     <p class="note">${HOUSE[e.coat].kind} · Lewis dots: ${HOUSE[e.coat].dots}</p>
     <p class="note"><b>Her House's time.</b> ${HOUSE[e.coat].era||''}</p>
@@ -1032,7 +1032,7 @@ function renderHouses(){
     const mem = EL.filter(e => e.coat === h.coat);
     const leads = h.leads.map(s => BY[s] && BY[s].character).filter(Boolean);
     return `<div class="house" style="--hc:${coatHex(h.coat)}">
-      <h3>${h.name || ('House ' + h.word)} <span class="dim" style="font-size:14px">· ${h.name ? h.word + ' · ' : ''}${h.coat}</span></h3>
+      <h3>${h.name || h.coat} <span class="dim" style="font-size:14px">· ${h.word}${h.name ? ' · ' + h.coat : ''}</span></h3>
       <p class="kind">${h.kind} · Lewis dots: ${h.dots} · ${mem.length} sisters</p>
       <p><b>House rule.</b> ${h.rule}</p>
       <div class="mem">${mem.map(e => chip(e.symbol, h.leads.includes(e.symbol))).join('')}</div>
@@ -1043,7 +1043,7 @@ function renderHouses(){
       <p><b>What you learn by playing her.</b> ${h.learn}</p>
     </div>`; }).join('');
   const rows = (SE.teams||[]).map(t => {
-    const houses = [...new Set(t.members.map(s => BY[s].coat))].map(c => HOUSE[c] ? (HOUSE[c].short || HOUSE[c].word) : c).join(' + ');
+    const houses = [...new Set(t.members.map(s => BY[s].coat))].map(c => HOUSE[c] ? (HOUSE[c].short || HOUSE[c].coat) : c).join(' + ');
     const uniq = [...new Set(t.members)];
     return `<tr><td><b>${t.name}</b><br><span class="dim">${t.formula}</span></td>
       <td><div class="mem" style="margin:0">${t.members.map(s => chip(s)).join('')}</div>
