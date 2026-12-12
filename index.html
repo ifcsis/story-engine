@@ -288,6 +288,7 @@ table.teams th{color:var(--paper-faint);font-weight:500}
   <p class="sub">Every element is a character. The coat is the family, the piping is the
   molecular-modelling colour, and the light is what it gives off when it burns. Click any
   one of them.</p>
+  <p style="margin:12px 0 0"><a class="canonlink" style="display:inline-block;text-decoration:none" href="/complexity.html">The periodic table is not difficult: compare it with Pokémon, Star Wars, My Little Pony and Avatar</a></p>
 
   <details class="rules">
     <summary>The rules every element keeps</summary>
@@ -642,7 +643,7 @@ function open(sym){
     <p class="note">${HOUSE[e.coat].kind} · Lewis dots: ${HOUSE[e.coat].dots}</p>
     <p class="note"><b>Her House's time.</b> ${HOUSE[e.coat].era||''}</p>
     ${teamsOf(e.symbol).length ? `<p class="note"><b>Her teams:</b> ${teamsOf(e.symbol).map(t => `${t.name} (${t.formula})`).join(' · ')}</p>` : ''}
-    <button class="canonlink" onclick="showHouses()">See all ten Houses and the teams</button>
+    <button class="canonlink" onclick="showHouses()">See all ten Houses and the teams</button> <a class="canonlink" style="display:inline-block;text-decoration:none;margin-left:6px" href="/complexity.html">Compare with Pokémon and Star Wars</a>
   </div>` : ''}
 
   <div class="sect">
@@ -1061,6 +1062,7 @@ function renderHouses(){
     every sister in it, a coat color, and a number of Lewis dots, so you can read any girl at a glance.
     Four Houses are true families, one column of the table each. Every House lives in its own stretch of
     history, when its science was still being worked out, and dresses for it. Click any sister to open her.</p>
+    <p><a class="canonlink" style="display:inline-block;text-decoration:none" href="/complexity.html">Ten Houses is fewer rules than Pokémon, Star Wars, My Little Pony or Avatar: see the comparison</a></p>
     <div class="houses">${cards}</div>
     <h2 style="font-family:var(--serif);font-weight:500;margin:0 0 6px">Teams are molecules</h2>
     <p class="lead">When the girls need to work together, they lay down their cards and build a molecule.
