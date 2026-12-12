@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Elements — Complexity in Storytelling</title>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d24;--dim:#5d6377;--line:#e2e0da;--band:#f6f5f1;--violet:#6B2FA0;
+  --x5:#501313;--x4:#791F1F;--x3:#A32D2D;--x2:#6B2FA0;--x1:#3B6D11;
+  --serif:"Spectral",Georgia,serif;--sans:"IBM Plex Sans",-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 var(--sans)}
+main{max-width:1040px;margin:0 auto;padding:28px 18px 40px}
+h1{font:700 clamp(24px,4vw,36px)/1.15 var(--serif);margin:0 0 6px}
+.sub{color:var(--dim);max-width:70ch;margin:0 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+tbody tr:nth-child(even){background:var(--band)}
+.name{font-weight:600}.by{font-size:12px;color:var(--dim)}
+.tier{display:inline-block;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.dots{font-size:12px;color:var(--dim);margin-top:3px;letter-spacing:1px}
+tr.se{background:#efe8f7 !important;outline:2px solid var(--violet);outline-offset:-2px}
+tr.se .name{color:var(--violet)}
+.box{margin-top:26px;padding:16px 18px;background:var(--band);border-left:4px solid var(--violet);border-radius:4px}
+.box h2{font:700 19px var(--serif);margin:0 0 6px}
+.box p{margin:.4rem 0}
+@media (max-width:700px){
+  thead{display:none} table,tbody,tr,td{display:block;width:100%}
+  tr{border-bottom:1px solid var(--line);padding:6px 0} td{border:0;padding:4px 8px}
+  td.why{color:var(--dim)}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>The periodic table is not difficult</h1>
+<p class="sub">Children learn story worlds far more complicated than the periodic table, and they do it for fun.
+Here are popular stories and games ranked by how much a reader has to learn to follow them.
+Super Elements sits near the bottom: 118 girls and boys, sorted into 10 Houses, with one rule for each House.</p>
+
+<table>
+<thead><tr><th style="width:22%">Story</th><th style="width:13%">Complexity</th><th>What you have to learn</th><th style="width:30%">Why people learn it anyway</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+
+<div class="box">
+<h2>Why Super Elements is easy</h2>
+<p>Learn the 10 Houses and you already know something true about every one of the 118 elements.
+Every girl wears her House color, so you can tell her family at a glance.
+A Pokémon trainer memorizes 324 type matchups. A Super Elements reader learns 10 House rules — and those rules are real chemistry.</p>
+<p>The periodic table was the first sorting hat. It sorted the elements into families 150 years ago. We gave the families colors and the elements names.</p>
+</div>
+</main>
+<script>
+const T={5:["Extreme","--x5"],4:["Very high","--x4"],3:["High","--x3"],2:["Moderate","--x2"],1:["Low","--x1"],0:["Minimal","--x1"]};
+const R=[
+["Magic: The Gathering","Wizards of the Coast",5,"5 colors of mana, tens of thousands of unique cards, stack-based priority, hundreds of keyword abilities. The full rules run to hundreds of pages.","Social and competitive reward. The system is consistent and learnable in layers."],
+["Dungeons & Dragons","Wizards of the Coast",5,"12 classes, 9 alignments, 6 ability scores, 8 schools of magic, 9 spell levels, hundreds of monsters.","Roleplay turns rule mastery into personal identity. The character sheet is the way in."],
+["Pokémon","Nintendo / Game Freak",5,"1,000+ species, 18 types in a matchup chart (324 matchups), evolution chains, abilities, natures.","Collecting, plus a fair type chart that rewards memorizing it."],
+["Yu-Gi-Oh!","Konami",5,"Thousands of cards, 7 attributes, 25+ monster types, 6 ways to summon.","Kids follow the anime characters first and pick up the rules second."],
+["Minecraft","Mojang / Microsoft",5,"Hundreds of items and crafting recipes, redstone logic, dozens of biomes and mobs, enchantments.","Sandbox play. Kids learn by doing, with no manual."],
+["Dragon Ball / Naruto","Shueisha",5,"Power levels, transformation tiers, chakra natures, jutsu ranks, tailed beasts, hand seals.","Hundreds of episodes give kids years to absorb the system."],
+["Greek mythology","Public domain",4,"12 Olympians, Titans, hundreds of demigods, tangled family trees, monsters, oracles.","Each god is a personality plus a domain. Percy Jackson made a generation of experts."],
+["Harry Potter","J.K. Rowling",4,"4 houses, a 7-year curriculum, wand cores, curses, Horcruxes, the Ministry, Quidditch.","Being sorted gives every reader a personal way in."],
+["Marvel","Marvel / Disney",4,"No single system: mutation, radiation, magic, technology, gods, cosmic forces, the multiverse.","Each origin story carries its own rules, learned once."],
+["Avatar: The Last Airbender","Nickelodeon",3,"4 bending arts and their sub-arts, the Avatar cycle, the spirit world.","Four nations, four identities. Every viewer picks an element on episode one."],
+["Star Wars","Lucasfilm / Disney",3,"Light and dark side of the Force, Jedi and Sith codes, kyber crystals, Force powers.","Light against dark makes the system easy to grasp."],
+["Ninjago","LEGO",3,"4 original ninja grown to 20+ elemental powers, Spinjitzu, a long family mythology.","One ninja, one element, one color."],
+["Masters of the Universe","Mattel",3,"Eternia, Castle Grayskull, the Power Sword, rosters of heroic and evil warriors.","Each toy carries one rule of the world."],
+["Sailor Moon","Toei / Kodansha",3,"Sailor Scouts mapped to planets, transformation phrases, signature attacks, color-coded uniforms.","One Scout per planet. The closest cousin to Super Elements."],
+["Astrology","No owner",3,"12 signs, 4 elements, 3 modalities, 10 planets, 12 houses, aspects.","Adults teach themselves, with no class, because it is about who they are."],
+["Super Elements","Canut Acier",2,"118 elements in 10 Houses, one color and one rule for each House. The chemistry is real.","The House color tells you the family at a glance. Learn 10 rules and you know something true about all 118.",1],
+["My Little Pony","Hasbro",1,"3 kinds of pony, cutie marks, the Elements of Harmony.","Friendship stories. The powers are flavor."],
+["Hello Kitty","Sanrio",0,"A family of characters. No powers, no story arcs.","Nothing to master. Pure character design."]
+];
+document.getElementById('rows').innerHTML=R.map(([n,b,t,w,y,se])=>{
+ const [lab,c]=T[t]; const d=t?"●".repeat(t)+"○".repeat(5-t):"○○○○○";
+ return `<tr${se?' class="se"':''}><td><div class="name">${n}</div><div class="by">${b}</div></td>
+ <td><span class="tier" style="background:var(${c})">${lab}</span><div class="dots">${d}</div></td>
+ <td>${w}</td><td class="why">${y}</td></tr>`}).join('');
+</script>
+</body>
+</html>
